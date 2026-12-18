@@ -5,13 +5,12 @@ soundPads.forEach((pad) => {
   pad.addEventListener("click", (e) => {
     const button = pad.querySelector("audio");
     playSound(button.id);
-    const padName = pad.id;
-    displayBar.textContent = padName;
   });
 });
 
 document.addEventListener("keydown", (e) => {
   playSound(e.key);
+  displayBar.textContent = padName;
 });
 
 function playSound(key) {
@@ -19,5 +18,6 @@ function playSound(key) {
 
   if (padAudio) {
     padAudio.play();
+    displayBar.textContent = padAudio.parentElement.id;
   }
 }
